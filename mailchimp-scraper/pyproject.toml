@@ -1,0 +1,56 @@
+[project]
+name = "mailchimp-scraper"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "mailchimp-marketing>=3.0.80",
+]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.9",
+    "ruff>=0.15.21",
+]
+
+[tool.pyright]
+typeCheckingMode = "recommended"
+reportUnannotatedClassAttribute = false
+stubPath = "./stubs"
+ignore = ["stubs/**"]
+
+[tool.ruff]
+exclude = ["stubs/"]
+
+[tool.ruff.lint]
+
+select = [
+  "ALL",
+]
+
+ignore = [
+  "COM812", # missing-trailing-comma -- let the formatter deal with it
+  "D10",    # undocumented-public-*
+  "D203",   # incorrect-blank-line-before-class
+  "D213",   # multi-line-summary-second-line
+  "DTZ007", # Naive datetime constructed using `datetime.datetime.strptime()` without %z
+  "ERA001", # Commented out code
+  "FIX002", # line-contains-todo
+  "SLF001", # Private member accessed -- handled by basedpyright
+  "T201",   # print
+  "T203",   # pprint
+  "TC006",  # runtime-cast-value
+  "TD002",  # missing-todo-author
+  "TD003",  # missing-todo-link
+  "UP034",  # extraneous-parentheses -- collides with basedpyright
+]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = ["D", "PLR2004", "S101"]
+
+[tool.ruff.format]
+docstring-code-format = true
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+lines-after-imports = 2
